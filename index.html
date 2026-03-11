@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nike Pegasus 41 — Landing</title>
+    <meta name="description" content="Nike Pegasus 41. Diseño moderno con experiencia de scroll inmersiva." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --radius-lg: 24px;
+        --radius-md: 16px;
+        --shadow: 0 14px 42px -24px rgba(2, 6, 23, 0.22);
+        --title-font: "Futura Condensed Extra Bold", "Futura Bold Condensed", "Futura Condensed", "Futura", "Arial Narrow", "Inter", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      img,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+
+      .container {
+        width: min(1120px, 92vw);
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .top-nav {
+        height: 74px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .nike-logo {
+        width: 82px;
+        height: auto;
+      }
+
+      .top-links {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(12px, 1.8vw, 26px);
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      .top-links a,
+      .top-actions a {
+        text-decoration: none;
+        color: #111827;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .search-input {
+        width: clamp(130px, 16vw, 220px);
+        height: 38px;
+        border: 1px solid #dbe3ec;
+        border-radius: 999px;
+        padding: 0 14px;
+        font-size: 0.9rem;
+        outline: none;
+        background: #fff;
+      }
+
+      .bag-btn {
+        width: 38px;
+        height: 38px;
+        border: 1px solid #dbe3ec;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #fff;
+      }
+
+      .bag-btn img {
+        width: 17px;
+        height: 17px;
+        object-fit: contain;
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .fade-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-top {
+        min-height: calc(100vh - 74px);
+        padding: 40px 0 28px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.8rem, 7vw, 6.3rem);
+        line-height: 1.02;
+        letter-spacing: -1.6px;
+        font-family: var(--title-font);
+      }
+
+      .hero-kicker {
+        font-size: 0.85rem;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      .hero-copy {
+        margin-top: 16px;
+        font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+        line-height: 1.7;
+        color: var(--muted);
+        max-width: 34ch;
+      }
+
+      .hero-image {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: #fff;
+        aspect-ratio: 4 / 5;
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .video-story {
+        position: relative;
+        margin-top: 26px;
+        background: #fff;
+      }
+
+      .video-story-layout {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0;
+        align-items: stretch;
+      }
+
+      .video-story-stage {
+        position: relative;
+        min-height: 100%;
+      }
+
+      .video-story-copy {
+        position: relative;
+        z-index: 2;
+        background: #fff;
+      }
+
+      .story-stack {
+        width: min(44vw, 640px);
+        margin-left: clamp(20px, 5vw, 72px);
+      }
+
+      .story-item {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 0 clamp(8px, 1.2vw, 16px) 0 0;
+        text-align: left;
+        opacity: 0.38;
+        transform: translateY(18px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+      }
+
+      .story-item.is-active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .video-story-sticky {
+        position: absolute;
+        inset: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .video-story-media {
+        position: relative;
+        height: 100%;
+        background: #fff;
+      }
+
+      .video-story-media video {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        background: #fff;
+        transition: filter 0.2s linear;
+      }
+
+      .video-endframe {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        opacity: 0;
+        transition: opacity 0.24s linear;
+        pointer-events: none;
+      }
+
+      .video-mask {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.92) 10%, rgba(255, 255, 255, 0.3) 26%, rgba(255, 255, 255, 0) 44%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.74) 45%, rgba(255, 255, 255, 0.9) 100%);
+      }
+
+      .story-number {
+        color: #c40000;
+        font-weight: 700;
+        font-size: clamp(2rem, 4.8vw, 4rem);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        line-height: 0.95;
+        margin-bottom: 18px;
+      }
+
+      .story-item strong {
+        display: block;
+        margin-bottom: 12px;
+        font-size: clamp(3.2rem, 6.8vw, 6.2rem);
+        line-height: 1.05;
+        letter-spacing: -2px;
+        max-width: 10ch;
+        font-family: var(--title-font);
+      }
+
+      .story-item p {
+        margin: 0;
+        color: #334155;
+        font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+        line-height: 1.85;
+        max-width: 38ch;
+      }
+
+      .cards-section {
+        padding: 90px 0 74px;
+        background: #fff;
+      }
+
+      .cards-full {
+        width: min(1380px, 96vw);
+        margin-inline: auto;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .card img {
+        width: 100%;
+        aspect-ratio: 16 / 11;
+        object-fit: cover;
+      }
+
+      .card-body {
+        padding: 18px 18px 22px;
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+        font-family: var(--title-font);
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.2vw, 1.14rem);
+        line-height: 1.65;
+      }
+
+      .full-image {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+
+      .full-image img {
+        width: 100%;
+        height: min(82vh, 900px);
+        object-fit: cover;
+      }
+
+      .review {
+        padding: 76px 0 84px;
+        background: #fff;
+      }
+
+      .review-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .review-image {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .review-quote {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        padding: 34px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .review-quote blockquote {
+        margin: 0;
+        font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+        line-height: 1.35;
+        letter-spacing: -0.4px;
+        font-family: var(--title-font);
+      }
+
+      .review-quote p {
+        margin: 18px 0 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        color: #64748b;
+        font-size: 0.9rem;
+        padding: 38px 0 44px;
+      }
+
+      .footer-logo-wrap {
+        display: grid;
+        place-items: center;
+        margin-bottom: 14px;
+      }
+
+      .footer-menu {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(10px, 2vw, 24px);
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .footer-menu a {
+        color: #0f172a;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .cards-grid,
+        .review-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .top-nav {
+          grid-template-columns: 1fr;
+          height: auto;
+          padding: 12px 0;
+          gap: 10px;
+        }
+
+        .top-links {
+          flex-wrap: wrap;
+          gap: 10px 14px;
+          font-size: 0.9rem;
+        }
+
+        .top-actions {
+          justify-content: center;
+        }
+
+        .hero-top {
+          min-height: auto;
+          padding-top: 26px;
+        }
+
+        .video-story {
+          margin-top: 12px;
+        }
+
+        .video-story-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .video-story-copy {
+          order: 2;
+        }
+
+        .video-story-stage {
+          min-height: 100vh;
+        }
+
+        .video-story-sticky {
+          position: absolute;
+          inset: 0;
+          width: auto;
+        }
+
+        .video-story-media {
+          position: absolute;
+          inset: 0;
+          opacity: 0.9;
+        }
+
+        .video-mask {
+          background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.8) 55%, rgba(255, 255, 255, 0.92) 100%);
+        }
+
+        .story-stack {
+          width: min(92vw, 760px);
+          margin-inline: auto;
+        }
+
+        .story-item {
+          min-height: 88vh;
+          opacity: 1;
+          transform: none;
+        }
+
+        .video-story-copy {
+          padding: 0 0 2vh;
+        }
+
+        .story-number {
+          font-size: clamp(1.6rem, 7vw, 2.6rem);
+        }
+
+        .story-item strong {
+          font-size: clamp(2.5rem, 10vw, 4.2rem);
+        }
+
+        .full-image img {
+          height: 62vh;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container top-nav">
+        <a href="#" aria-label="Nike home">
+          <img class="nike-logo" src="Logo_NIKE.svg" alt="Nike" />
+        </a>
+
+        <nav class="top-links" aria-label="Main menu">
+          <a href="#">Men</a>
+          <a href="#">Women</a>
+          <a href="#">Kids</a>
+          <a href="#">Jordan</a>
+          <a href="#">NikeSKIMS</a>
+          <a href="#">Sports</a>
+        </nav>
+
+        <div class="top-actions">
+          <input class="search-input" type="search" placeholder="Search" aria-label="Search" />
+          <a class="bag-btn" href="#" aria-label="Bag">
+            <img src="bag.png" alt="Bag" />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-top">
+        <div class="container hero-grid">
+          <div class="fade-up">
+            <div class="hero-kicker">Nike Running · Nueva generación</div>
+            <h1>Nike Pegasus 41</h1>
+            <p class="hero-copy">
+              Una silueta icónica para correr todos los días, con estilo limpio,
+              comodidad premium y una pisada más fluida en cada kilómetro.
+            </p>
+          </div>
+          <figure class="hero-image fade-up">
+            <img src="896589-1200-auto.webp" alt="Nike Pegasus 41 vista principal" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="video-story" id="video-story">
+        <div class="video-story-layout">
+          <div class="video-story-copy">
+            <div class="story-stack">
+              <article class="story-item">
+                <span class="story-number">01</span>
+                <strong>Diseño avanzado para correr en pavimento</strong>
+                <p>
+                  Su arquitectura fue optimizada para ofrecer estabilidad al
+                  aterrizar y transición suave al despegar, ideal para entrenamientos
+                  diarios en asfalto y ritmo constante.
+                </p>
+              </article>
+              <article class="story-item">
+                <span class="story-number">02</span>
+                <strong>Amortiguación responsiva</strong>
+                <p>
+                  La sensación bajo el pie combina suavidad con retorno de energía,
+                  para que cada paso se sienta cómodo al inicio y con impulso cuando
+                  aumentas la velocidad.
+                </p>
+              </article>
+              <article class="story-item">
+                <span class="story-number">03</span>
+                <strong>Peso de los tenis</strong>
+                <p>
+                  Aprox. 297 g (talla 10 US para hombre). Un equilibrio ideal entre
+                  estructura y ligereza para correr por más tiempo sin sensación de
+                  fatiga excesiva.
+                </p>
+              </article>
+              <article class="story-item">
+                <span class="story-number">04</span>
+                <strong>Caída del talón a la punta</strong>
+                <p>
+                  10 mm. Este drop favorece una pisada fluida y natural, ayudando a
+                  mantener una postura eficiente durante recorridos cortos o de larga
+                  distancia.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="video-story-stage">
+            <div class="video-story-sticky">
+            <div class="video-story-media" aria-hidden="true">
+              <video id="story-video" muted playsinline preload="auto">
+                <source
+                  src="Hailuo_Video_SHOT 1 — The Lid Lifts & Shoes_487888625000050691.mp4"
+                  type="video/mp4"
+                />
+              </video>
+              <img class="video-endframe" id="video-endframe" src="1773176605290-vbvkjmtqht.jpg" alt="" />
+              <div class="video-mask"></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cards-section">
+        <div class="cards-full cards-grid">
+          <article class="card fade-up">
+            <img src="image.avif" alt="Malla diseñada estratégicamente" />
+            <div class="card-body">
+              <h3>Nueva parte superior de malla diseñada estratégicamente</h3>
+              <p>
+                La capa única de malla optimizada es más ligera y transpirable,
+                lo que crea el equilibrio ideal entre comodidad y contención.
+              </p>
+            </div>
+          </article>
+
+          <article class="card fade-up">
+            <img src="image (2).avif" alt="Entresuela de espuma ReactX Foam" />
+            <div class="card-body">
+              <h3>Entresuela de espuma ReactX Foam</h3>
+              <p>
+                Las dos unidades Air Zoom, en el antepié y el talón, se combinan
+                con una espuma ReactX Foam suave y duradera para obtener una
+                pisada responsiva y fluida.
+              </p>
+            </div>
+          </article>
+
+          <article class="card fade-up">
+            <img src="image (1).avif" alt="Suela tipo waffle" />
+            <div class="card-body">
+              <h3>Suela tipo waffle</h3>
+              <p>
+                Nuestra exclusiva suela de goma con estilo tipo waffle ofrece una
+                tracción duradera en el pavimento y cuenta con ranuras que
+                agregan flexibilidad.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <figure class="full-image fade-up">
+        <img src="image.jpg" alt="Nike Pegasus 41 imagen de campaña" />
+      </figure>
+
+      <section class="review">
+        <div class="container review-grid">
+          <figure class="review-image fade-up">
+            <img src="image (1).jpg" alt="Nike Pegasus 41 en uso" />
+          </figure>
+          <article class="review-quote fade-up">
+            <blockquote>
+              "El equilibrio perfecto de suavidad y responsividad. Son como algodón, pero elástico".
+            </blockquote>
+            <p>
+              Alexander<br />
+              Evaluador verificado
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-logo-wrap">
+          <img class="nike-logo" src="Logo_NIKE.svg" alt="Nike" />
+        </div>
+        <nav class="footer-menu" aria-label="Footer menu">
+          <a href="#">Find a store</a>
+          <a href="#">Help</a>
+          <a href="#">Join us</a>
+          <a href="#">Sing in</a>
+        </nav>
+        <div style="text-align: center">© 2026 Nike Pegasus 41. Todos los derechos reservados.</div>
+      </div>
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
+
+      const storySection = document.getElementById("video-story");
+      const storyStage = document.querySelector(".video-story-stage");
+      const storyVideo = document.getElementById("story-video");
+      const storyEndFrame = document.getElementById("video-endframe");
+      const storySticky = document.querySelector(".video-story-sticky");
+      const storyItems = Array.from(document.querySelectorAll(".story-item"));
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let duration = 0;
+      let metadataReady = false;
+      let rafScheduled = false;
+      let desiredTime = 0;
+      let maxSeekTime = 0;
+      let stickyMode = "";
+      let currentProgress = 0;
+
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      const getHeaderOffset = () => (window.innerWidth > 980 ? 74 : 0);
+
+      const getStoryProgress = () => {
+        const headerOffset = getHeaderOffset();
+        const visibleHeight = Math.max(1, window.innerHeight - headerOffset);
+        const sectionStart = storySection.offsetTop;
+        const sectionRange = Math.max(1, (storySection.offsetHeight - visibleHeight) * 0.85);
+        return clamp((window.scrollY + headerOffset - sectionStart) / sectionRange, 0, 1);
+      };
+
+      const initializeStoryVideo = () => {
+        duration = Math.max(0, storyVideo.duration - 0.05);
+        metadataReady = Number.isFinite(duration) && duration > 0;
+        desiredTime = 0;
+        maxSeekTime = Math.max(0, duration - 0.04);
+        storyVideo.pause();
+        storyVideo.currentTime = 0;
+        queueSync();
+      };
+
+      const syncStoryVideo = () => {
+        rafScheduled = false;
+        const progress = getStoryProgress();
+        currentProgress = progress;
+
+        if (window.innerWidth > 980) {
+          const headerOffset = getHeaderOffset();
+          const stageRect = storyStage.getBoundingClientRect();
+          const visibleHeight = Math.max(1, window.innerHeight - headerOffset);
+          const sectionStart = storySection.offsetTop;
+          const sectionEnd = sectionStart + storySection.offsetHeight;
+          const fixedStart = sectionStart - headerOffset;
+          const fixedEnd = sectionEnd - visibleHeight - headerOffset;
+          const scrollY = window.scrollY;
+          const bottomBuffer = 140;
+
+          const nextMode =
+            scrollY < fixedStart ? "top" : scrollY < fixedEnd + bottomBuffer ? "fixed" : "bottom";
+
+          if (nextMode !== stickyMode) {
+            stickyMode = nextMode;
+          }
+
+          if (stickyMode === "fixed") {
+            storySticky.style.position = "fixed";
+            storySticky.style.top = `${headerOffset}px`;
+            storySticky.style.bottom = "auto";
+            storySticky.style.left = `${stageRect.left}px`;
+            storySticky.style.width = `${stageRect.width}px`;
+            storySticky.style.height = `${visibleHeight}px`;
+          } else if (stickyMode === "bottom") {
+            storySticky.style.position = "absolute";
+            storySticky.style.top = "auto";
+            storySticky.style.bottom = "0";
+            storySticky.style.left = "0";
+            storySticky.style.width = "100%";
+            storySticky.style.height = `${visibleHeight}px`;
+          } else {
+            storySticky.style.position = "absolute";
+            storySticky.style.top = `${headerOffset}px`;
+            storySticky.style.bottom = "auto";
+            storySticky.style.left = "0";
+            storySticky.style.width = "100%";
+            storySticky.style.height = `${visibleHeight}px`;
+          }
+        } else {
+          storySticky.style.position = "absolute";
+          storySticky.style.top = "0";
+          storySticky.style.bottom = "auto";
+          storySticky.style.left = "0";
+          storySticky.style.width = "100%";
+          storySticky.style.height = "100%";
+        }
+
+        if (metadataReady && !prefersReducedMotion) {
+          const freezeProgress = 0.92;
+          const effectiveProgress = Math.min(progress, freezeProgress);
+          desiredTime = effectiveProgress * maxSeekTime;
+        }
+
+        const fadeStart = 0.86;
+        const fadeEnd = 0.96;
+        const frameOpacity = clamp((progress - fadeStart) / (fadeEnd - fadeStart), 0, 1);
+        storyEndFrame.style.opacity = String(frameOpacity);
+
+        const blurAmount = frameOpacity * 2.2;
+        const brightness = 1 - frameOpacity * 0.08;
+        storyVideo.style.filter = `blur(${blurAmount}px) brightness(${brightness})`;
+
+        const stepProgress = clamp(
+          progress * storyItems.length,
+          0,
+          storyItems.length - 0.0001
+        );
+        const closestIndex = Math.floor(stepProgress);
+
+        storyItems.forEach((item, index) => {
+          item.classList.toggle("is-active", index === closestIndex);
+        });
+      };
+
+      const animateVideoScrub = () => {
+        if (metadataReady && !prefersReducedMotion) {
+          const delta = desiredTime - storyVideo.currentTime;
+          const freezeProgress = 0.92;
+
+          if (currentProgress < freezeProgress && Math.abs(delta) > 0.006) {
+            const step = clamp(delta * 0.08, -0.012, 0.012);
+            storyVideo.currentTime = clamp(storyVideo.currentTime + step, 0, maxSeekTime);
+          }
+        }
+
+        requestAnimationFrame(animateVideoScrub);
+      };
+
+      const queueSync = () => {
+        if (rafScheduled) return;
+        rafScheduled = true;
+        requestAnimationFrame(syncStoryVideo);
+      };
+
+      storyVideo.addEventListener("loadedmetadata", initializeStoryVideo);
+      storyVideo.addEventListener("canplay", initializeStoryVideo, { once: true });
+
+      if (storyVideo.readyState >= 1) {
+        initializeStoryVideo();
+      }
+
+      storyVideo.play()
+        .then(() => {
+          storyVideo.pause();
+          queueSync();
+        })
+        .catch(() => {
+          queueSync();
+        });
+
+      window.addEventListener("scroll", queueSync, { passive: true });
+      window.addEventListener("resize", queueSync);
+      queueSync();
+      animateVideoScrub();
+    </script>
+  </body>
+</html>
